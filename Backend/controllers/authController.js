@@ -36,6 +36,7 @@ exports.register = async (req, res) => {
     // Set HttpOnly cookie
     res.cookie("token", token, {
       httpOnly: true,
+      secure: false,  
       sameSite: "strict",
       maxAge: 24 * 60 * 60 * 1000, // 1 day
     });
@@ -80,6 +81,7 @@ exports.login = async (req, res) => {
     // Set HttpOnly cookie
     res.cookie("token", token, {
       httpOnly: true,
+      secure: false,  
       sameSite: "strict",
       maxAge: 24 * 60 * 60 * 1000, // 1 day
     });
@@ -96,4 +98,9 @@ exports.login = async (req, res) => {
     console.error(error);
     res.status(500).json({ message: "Login failed" });
   }
+};
+
+exports.getMe = async (req, res) => {
+  console.log("Get Me called for user:", req.user);
+  res.status(200).json(req.user);
 };
